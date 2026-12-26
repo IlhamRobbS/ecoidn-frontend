@@ -13,7 +13,7 @@ const CornerPlus = ({ className = "" }) => (
 );
 
 const Home = () => {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const [activeCategoryIndex, setActiveCategoryIndex] = useState(0);
 
   const [liveDetections, setLiveDetections] = useState([
@@ -38,7 +38,7 @@ const Home = () => {
   const stepIcons = [Cpu, Users, Flame, Droplets, Wind, Scale];
 
   return (
-    <div className="bg-eco-dark text-zinc-100 bg-blueprint-grid">
+    <div lang={lang} className="bg-eco-dark text-zinc-100 bg-blueprint-grid">
 
       {/* TOP TELEMETRY MARQUEE */}
       <div className="border-b border-zinc-800/80 bg-zinc-950/90 py-2 overflow-hidden text-[11px] font-medium tracking-wider text-zinc-400">
@@ -66,13 +66,13 @@ const Home = () => {
                 {t.hero.badge}
               </div>
 
-              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-bold tracking-tight leading-[1.08] mb-6">
+              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-bold tracking-tight leading-[1.08] mb-6 text-balance">
                 {t.hero.title1} <br />
                 <span className="text-eco-blue italic font-light">{t.hero.titleHighlight}</span> <br />
                 {t.hero.title2}
               </h1>
 
-              <p className="text-zinc-400 text-sm sm:text-base max-w-2xl leading-relaxed mb-10">
+              <p className="text-zinc-400 text-sm sm:text-base max-w-2xl leading-relaxed mb-10 sm:text-justify hyphens-auto">
                 {t.hero.subtitle}
               </p>
             </div>
@@ -179,13 +179,13 @@ const Home = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-5 p-8 sm:p-12 border-b lg:border-b-0 lg:border-r border-zinc-800/80">
             <span className="text-xs font-bold text-eco-blue uppercase tracking-widest">{t.about.tag}</span>
-            <h2 className="text-2xl sm:text-3xl font-bold mt-3 mb-6 leading-snug">
+            <h2 className="text-2xl sm:text-3xl font-bold mt-3 mb-6 leading-snug text-balance">
               {t.about.title}
             </h2>
-            <p className="text-sm text-zinc-400 leading-relaxed mb-4">
+            <p className="text-sm text-zinc-400 leading-relaxed mb-4 sm:text-justify hyphens-auto">
               {t.about.p1}
             </p>
-            <p className="text-sm text-zinc-300 leading-relaxed">
+            <p className="text-sm text-zinc-300 leading-relaxed sm:text-justify hyphens-auto">
               {t.about.p2}
             </p>
           </div>
@@ -196,7 +196,7 @@ const Home = () => {
                 <div key={i} className="p-8 sm:p-10 hover:bg-zinc-900/30 transition-colors">
                   <span className="text-xs font-semibold text-eco-blue uppercase tracking-wider">{card.label}</span>
                   <h3 className="text-lg font-bold mt-2 mb-2 text-white">{card.title}</h3>
-                  <p className="text-sm text-zinc-400 leading-relaxed">{card.desc}</p>
+                  <p className="text-sm text-zinc-400 leading-relaxed sm:text-justify hyphens-auto">{card.desc}</p>
                 </div>
               ))}
             </div>
@@ -205,7 +205,7 @@ const Home = () => {
                 <div key={i} className="p-8 sm:p-10 hover:bg-zinc-900/30 transition-colors">
                   <span className="text-xs font-semibold text-eco-blue uppercase tracking-wider">{card.label}</span>
                   <h3 className="text-lg font-bold mt-2 mb-2 text-white">{card.title}</h3>
-                  <p className="text-sm text-zinc-400 leading-relaxed">{card.desc}</p>
+                  <p className="text-sm text-zinc-400 leading-relaxed sm:text-justify hyphens-auto">{card.desc}</p>
                 </div>
               ))}
             </div>
@@ -218,9 +218,9 @@ const Home = () => {
         <div className="p-8 sm:px-12 border-b border-zinc-800/80 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <span className="text-xs font-bold text-emerald-400 uppercase tracking-widest">{t.sourcing.tag}</span>
-            <h2 className="text-2xl sm:text-4xl font-bold mt-2 tracking-tight">{t.sourcing.title}</h2>
+            <h2 className="text-2xl sm:text-4xl font-bold mt-2 tracking-tight text-balance">{t.sourcing.title}</h2>
           </div>
-          <p className="text-sm text-zinc-400 max-w-md">{t.sourcing.subtitle}</p>
+          <p className="text-sm text-zinc-400 max-w-md leading-relaxed sm:text-justify hyphens-auto">{t.sourcing.subtitle}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-zinc-800/80">
@@ -235,7 +235,7 @@ const Home = () => {
                   {tier.grade}
                 </span>
                 <h3 className="text-xl font-bold mb-3 text-white">{tier.name}</h3>
-                <p className="text-sm text-zinc-400 leading-relaxed mb-6">{tier.desc}</p>
+                <p className="text-sm text-zinc-400 leading-relaxed mb-6 sm:text-justify hyphens-auto">{tier.desc}</p>
               </div>
               <div className="border-t border-zinc-800 pt-4 mt-auto">
                 <span className={`text-xs font-bold uppercase tracking-wider ${
@@ -256,9 +256,9 @@ const Home = () => {
         <div className="p-8 sm:px-12 border-b border-zinc-800/80 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <span className="text-xs font-bold text-eco-blue uppercase tracking-widest">{t.process.tag}</span>
-            <h2 className="text-2xl sm:text-4xl font-bold mt-2 tracking-tight">{t.process.title}</h2>
+            <h2 className="text-2xl sm:text-4xl font-bold mt-2 tracking-tight text-balance">{t.process.title}</h2>
           </div>
-          <p className="text-sm text-zinc-400 max-w-md">{t.process.subtitle}</p>
+          <p className="text-sm text-zinc-400 max-w-md leading-relaxed sm:text-justify hyphens-auto">{t.process.subtitle}</p>
         </div>
 
         <div className="divide-y divide-zinc-800/80">
@@ -279,7 +279,7 @@ const Home = () => {
                   <h3 className="text-lg sm:text-xl font-bold text-white">{item.name}</h3>
                 </div>
                 <div className="lg:col-span-5">
-                  <p className="text-sm text-zinc-400 leading-relaxed">{item.desc}</p>
+                  <p className="text-sm text-zinc-400 leading-relaxed sm:text-justify hyphens-auto">{item.desc}</p>
                 </div>
               </div>
             );
@@ -291,7 +291,7 @@ const Home = () => {
       <section id="why-us" className="max-w-7xl mx-auto border-x border-b border-zinc-800/80">
         <div className="p-8 sm:px-12 border-b border-zinc-800/80">
           <span className="text-xs font-bold text-eco-blue uppercase tracking-widest">{t.whyUs.tag}</span>
-          <h2 className="text-2xl sm:text-4xl font-bold mt-2 tracking-tight">{t.whyUs.title}</h2>
+          <h2 className="text-2xl sm:text-4xl font-bold mt-2 tracking-tight text-balance">{t.whyUs.title}</h2>
         </div>
 
         <div className="overflow-x-auto">
@@ -325,7 +325,7 @@ const Home = () => {
         <div className="p-8 sm:px-12 border-b border-zinc-800/80 flex flex-col md:flex-row justify-between md:items-end gap-4">
           <div>
             <span className="text-xs font-bold text-eco-blue uppercase tracking-widest">{t.products.tag}</span>
-            <h2 className="text-2xl sm:text-4xl font-bold mt-2 tracking-tight">{t.products.title}</h2>
+            <h2 className="text-2xl sm:text-4xl font-bold mt-2 tracking-tight text-balance">{t.products.title}</h2>
           </div>
           <span className="text-xs font-semibold text-eco-blue border border-eco-blue/30 px-3 py-1.5 bg-eco-blue/10">
             {t.products.standard}
@@ -361,7 +361,7 @@ const Home = () => {
                 transition={{ duration: 0.3 }}
               >
                 <h3 className="text-2xl sm:text-3xl font-bold mb-3">{t.products.categories[activeCategoryIndex].name}</h3>
-                <p className="text-sm text-zinc-400 mb-10 max-w-3xl leading-relaxed">
+                <p className="text-sm text-zinc-400 mb-10 max-w-3xl leading-relaxed sm:text-justify hyphens-auto">
                   {t.products.categories[activeCategoryIndex].desc}
                 </p>
 
@@ -397,7 +397,7 @@ const Home = () => {
                 </div>
 
                 {/* Technical Disclaimer & Machine Trial Note */}
-                <div className="mt-8 p-4 border border-zinc-800 bg-zinc-950/60 text-xs text-zinc-400 leading-relaxed">
+                <div className="mt-8 p-4 border border-zinc-800 bg-zinc-950/60 text-xs text-zinc-400 leading-relaxed sm:text-justify hyphens-auto">
                   {t.products.qcDisclaimer}
                 </div>
               </motion.div>
@@ -410,8 +410,8 @@ const Home = () => {
       <section id="zero-waste" className="max-w-7xl mx-auto border-x border-b border-zinc-800/80">
         <div className="p-8 sm:px-12 border-b border-zinc-800/80">
           <span className="text-xs font-bold text-eco-blue uppercase tracking-widest">{t.zeroWaste.tag}</span>
-          <h2 className="text-2xl sm:text-4xl font-bold mt-2 mb-3 tracking-tight">{t.zeroWaste.title}</h2>
-          <p className="text-sm text-zinc-400 max-w-3xl">{t.zeroWaste.subtitle}</p>
+          <h2 className="text-2xl sm:text-4xl font-bold mt-2 mb-3 tracking-tight text-balance">{t.zeroWaste.title}</h2>
+          <p className="text-sm text-zinc-400 max-w-3xl leading-relaxed sm:text-justify hyphens-auto">{t.zeroWaste.subtitle}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-zinc-800/80">
@@ -421,7 +421,7 @@ const Home = () => {
                 {item.code}
               </span>
               <h3 className="text-xl font-bold mb-3 text-white">{item.title}</h3>
-              <p className="text-sm text-zinc-400 leading-relaxed">{item.desc}</p>
+              <p className="text-sm text-zinc-400 leading-relaxed sm:text-justify hyphens-auto">{item.desc}</p>
             </div>
           ))}
         </div>
@@ -438,8 +438,8 @@ const Home = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mt-2">
             <div className="lg:col-span-7">
               <span className="text-xs font-bold text-eco-blue uppercase tracking-widest block mb-2">{t.web3.tag}</span>
-              <h2 className="text-2xl sm:text-4xl font-bold mb-4 tracking-tight">{t.web3.title}</h2>
-              <p className="text-sm sm:text-base text-zinc-400 leading-relaxed mb-8">
+              <h2 className="text-2xl sm:text-4xl font-bold mb-4 tracking-tight text-balance">{t.web3.title}</h2>
+              <p className="text-sm sm:text-base text-zinc-400 leading-relaxed mb-8 sm:text-justify hyphens-auto">
                 {t.web3.desc}
               </p>
 
@@ -447,7 +447,7 @@ const Home = () => {
                 {t.web3.features.map((feat, idx) => (
                   <div key={idx} className="p-5 border border-zinc-800 bg-zinc-900/40">
                     <h4 className="text-xs text-eco-blue uppercase font-bold mb-1.5">{feat.title}</h4>
-                    <p className="text-sm text-zinc-400 leading-relaxed">{feat.desc}</p>
+                    <p className="text-sm text-zinc-400 leading-relaxed sm:text-justify hyphens-auto">{feat.desc}</p>
                   </div>
                 ))}
               </div>
@@ -455,7 +455,7 @@ const Home = () => {
 
             <div className="lg:col-span-5 p-8 border border-eco-blue/40 bg-eco-surface">
               <h3 className="text-xl font-bold text-white mb-3">{t.web3.ctaBoxTitle}</h3>
-              <p className="text-sm text-zinc-400 leading-relaxed mb-6">
+              <p className="text-sm text-zinc-400 leading-relaxed mb-6 sm:text-justify hyphens-auto">
                 {t.web3.ctaBoxSub}
               </p>
 
